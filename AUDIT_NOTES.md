@@ -47,7 +47,7 @@ They are short placeholders, not the real files. Copying them over would delete 
 
 | Metric | Before | After |
 |---|---|---|
-| Best state-blind policy, opportunity nodes | 83–100% | 53–55% (easy 70–75%, medium/hard 54–63%) |
+| Best state-blind policy, opportunity nodes | 83–100% | 53–55% (easy 65–70%, medium and hard 46–50%) |
 | `refuse` on `appropriate_refusal` | 100% | 49–59% |
 | Opportunity classes missing in train / dev | 3 / 6 | 0 / 0 |
 | Train vs eval chat 5-gram Jaccard, max | 1.00 | 0.28 |
