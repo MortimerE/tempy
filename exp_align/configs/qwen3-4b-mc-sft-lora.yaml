@@ -1,0 +1,1 @@
+{"max_length": 2048, "max_prompt_length": 1024, "max_completion_length": 256, "loss_type": "dapo", "train_on_completions_only": true, "use_chunked_distillation_loss": true, "sdpg_loss": "sdpg", "confidence_power": 1.0, "confidence_field": "confidence", "assistant_message_template": "<|im_start|>assistant\n"}

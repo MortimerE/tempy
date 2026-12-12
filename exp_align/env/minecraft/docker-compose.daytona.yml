@@ -1,0 +1,14 @@
+services:
+  minecraft:
+    image: itzg/minecraft-server:java21
+    environment:
+      EULA: "TRUE"
+      VERSION: "1.21.6"
+      VIEW_DISTANCE: "4"
+      SERVER_SHA: "e1c1fc3ffa481506c2445fc639e16dba504b5920"
+  mindcraft:
+    image: node:20
+    working_dir: /app
+    command: sh -c "npm install mindcraft-bots/mindcraft && node main.js"
+    volumes:
+      - ./mindcraft_profiles:/app/profiles

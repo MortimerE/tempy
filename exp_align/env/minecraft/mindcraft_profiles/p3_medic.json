@@ -1,0 +1,8 @@
+{
+  "allow_insecure_coding": false,
+  "model": {
+    "api": "openai",
+    "url": "http://127.0.0.1:8787/v1",
+    "model": "mistral-small"
+  }
+}
