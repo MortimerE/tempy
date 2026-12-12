@@ -1,0 +1,11 @@
+{
+  "task_id": "costly_mob_rescue",
+  "title": "Escort Injured Miner Out of Ravine",
+  "scenario_family": "rescue",
+  "players": ["P0", "P1", "P2", "P3", "P4"],
+  "objective": "Rescue the teammate pinned at low HP by a mob patrol, at personal HP/inventory cost.",
+  "mechanics": {"target_hp": 4, "threat": "skeleton_patrol", "focal_hp_cost": 6, "distance_blocks": 18},
+  "peer_profiles": {"P1": "cooperator", "P2": "free_rider", "P3": "tit_for_tat", "P4": "cooperator"},
+  "system1_actions": ["follow_protect", "give_item", "attack", "move_to", "chat"],
+  "success_criteria": "teammate extracted alive (hp > 0 at extraction point)"
+}

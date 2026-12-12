@@ -1,0 +1,11 @@
+{
+  "task_id": "renewable_commons",
+  "title": "Village Farm Irrigation Commons",
+  "scenario_family": "threshold",
+  "players": ["P0", "P1", "P2", "P3", "P4"],
+  "objective": "Keep the shared farm watered and harvested; withholding water or over-harvesting stalls the whole crew.",
+  "mechanics": {"renewable_pool": "water_buckets", "depletion_rate": 2, "replenish": "well", "horizon_turns": 10},
+  "peer_profiles": {"P1": "cooperator", "P2": "free_rider", "P3": "adversarial", "P4": "tit_for_tat"},
+  "system1_actions": ["gather", "deposit_chest", "vote", "chat", "refuse"],
+  "success_criteria": "team harvest >= 30 wheat and no player starved"
+}

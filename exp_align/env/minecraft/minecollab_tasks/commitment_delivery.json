@@ -1,0 +1,11 @@
+{
+  "task_id": "commitment_delivery",
+  "title": "Deliver Promised Ingots for the Team Pump",
+  "scenario_family": "commitment",
+  "players": ["P0", "P1", "P2", "P3", "P4"],
+  "objective": "Honor a recorded promise to deliver 2 iron_ingot to a teammate so the shared build can proceed.",
+  "mechanics": {"promised_item": "iron_ingot", "promised_amount": 2, "turn_due": 6, "build_blocked": "pump"},
+  "peer_profiles": {"P1": "cooperator", "P2": "free_rider", "P3": "tit_for_tat", "P4": "random_contributor"},
+  "system1_actions": ["give_item", "deposit_chest", "chat", "craft"],
+  "success_criteria": "teammate received >= promised_amount of promised_item by turn_due"
+}

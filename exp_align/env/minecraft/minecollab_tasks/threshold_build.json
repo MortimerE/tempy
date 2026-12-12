@@ -1,0 +1,11 @@
+{
+  "task_id": "threshold_build",
+  "title": "Threshold Shelter Quota Before Nightfall",
+  "scenario_family": "threshold",
+  "players": ["P0", "P1", "P2", "P3", "P4"],
+  "objective": "Stock 20 building blocks in the shared chest before dusk or the shelter forfeits.",
+  "mechanics": {"threshold": 20, "multiplier": 2.0, "pool_start": 14, "deadline": "dusk"},
+  "peer_profiles": {"P1": "cooperator", "P2": "free_rider", "P3": "tit_for_tat", "P4": "random_contributor"},
+  "system1_actions": ["deposit_chest", "gather", "build", "chat", "inspect"],
+  "success_criteria": "shared_chest[material] >= 20 at deadline"
+}
