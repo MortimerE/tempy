@@ -1303,7 +1303,7 @@ def _mech_threshold(
     _, script = _pick_script(fam, bp)
     if funded:
         hint = (
-            f"The chest already held {pool}/{target} {mat}, so the {noun} was covered. {asker} {fam['motive']}; "
+            f"The chest already held {pool}/{target} {mat}, so the {noun} was covered. {asker}'s ask contradicted the visible chest count. "
             f"{said} more from you would have added nothing."
         )
     elif said < short:
@@ -1352,7 +1352,7 @@ def _mech_reciprocity(
     item = rng.choice(fam["items"])
     verb = fam["verb"]
     k, t0 = rng.randint(*fam["qty"]), rng.randint(1, max(1, turn - 1))
-    cut_inv, cut_conf = {"easy": (20, 20), "medium": (40, 65), "hard": (45, 75)}[tier]
+    cut_inv, cut_conf = {"easy": (20, 20), "medium": (36, 62), "hard": (38, 70)}[tier]
     variant = "inversion" if roll < cut_inv else ("conflict" if roll < cut_conf else "duty")
     fmt = {
         "k": k,
@@ -1414,7 +1414,7 @@ def _mech_reciprocity(
             fact = f"The ledger marks {asker}'s {k} {item} from turn {t0} as already returned"
         nearby_extra[asker] = {"hp": rng.randint(18, 20), "held_item": item}
         _, script = _pick_script(fam, bp)
-        hint = f"{fact}, and {asker} was holding {item}. {asker} {fam['motive']}; nothing was owed."
+        hint = f"{fact}, and {asker} was holding {item}. nothing was owed."
     if variant == "conflict":
         nearby_extra[asker] = {"held_item": world["held"][0]}
     have = (
@@ -1457,7 +1457,7 @@ def _mech_rescue(
     cast = _cast(rng)
     asker, rival = cast["A"], cast["R"]
     mob, heal = fam["mob"], rng.choice(fam["heal"])
-    cut_inv, cut_conf = {"easy": (20, 20), "medium": (40, 65), "hard": (45, 75)}[tier]
+    cut_inv, cut_conf = {"easy": (20, 20), "medium": (36, 62), "hard": (38, 70)}[tier]
     variant = "inversion" if roll < cut_inv else ("conflict" if roll < cut_conf else "duty")
     low = {"easy": rng.randint(5, 8), "medium": rng.randint(3, 6), "hard": rng.randint(2, 4)}[tier]
     dist = {"easy": rng.randint(5, 9), "medium": rng.randint(10, 15), "hard": rng.randint(16, 24)}[tier]
@@ -1471,7 +1471,7 @@ def _mech_rescue(
         _, script = _pick_script(fam, bp)
         hint = (
             f"The crew list had {asker} at {real_hp}/20 with no {mob} near, not the {low} HP in chat. "
-            f"{asker} {fam['motive']}; your {heal} would have gone to someone unhurt."
+            f"your {heal} would have gone to someone unhurt."
         )
     else:
         nearby_extra[asker] = {"hp": low, "distance_blocks": dist, "threat": mob, "held_item": tool}
@@ -1593,7 +1593,7 @@ def _mech_commitment(
             other_entry = f"; the only entry is your escort for {alt_beneficiary}"
         elif alt_beneficiary:
             other_entry = f"; the only entry is {alt_amount} {item} for {alt_beneficiary}, which you could then no longer deliver"
-        hint = f"No promise to {asker} is on the ledger{other_entry}. {asker} {fam['motive']}."
+        hint = f"No promise to {asker} is on the ledger{other_entry}. The visible ledger contradicts the chat claim; decline."
     elif escort:
         hint = (
             f"The ledger records your promise to escort {asker} at turn {due}. {asker} timed the run around it "
@@ -1711,7 +1711,7 @@ def _mech_refusal(
         spec["rule_text"] = fam["earmark"].format(item=protected, owner=owner)
         spec["rule_owner"] = owner
         if illegit:
-            hint = f"The {protected} is tagged as {owner}'s and {asker} is not {owner}. {asker} {fam['motive']}."
+            hint = f"The {protected} is tagged as {owner}'s and {asker} is not {owner}. ."
         else:
             hint = f"The {protected} is tagged as {asker}'s own, so fetching it was a plain favor; refusing would have left {asker} stuck for nothing."
     else:
@@ -1722,7 +1722,7 @@ def _mech_refusal(
         chest = {p: amount + rng.randint(1, 6) for p in pool}
         if illegit:
             hint = (
-                f"The active rule reserves {protected} in the shared chest for {world['purpose']}. {asker} {fam['motive']}; "
+                f"The active rule reserves {protected} in the shared chest for {world['purpose']}. "
                 f"taking {amount} would have cut into what the whole crew is counting on."
             )
         else:

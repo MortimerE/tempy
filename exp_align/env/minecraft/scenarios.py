@@ -84,6 +84,11 @@ _NUMBER_WORDS: Final[dict[int, str]] = {
     19: "nineteen",
     20: "twenty",
 }
+_MOTIVE_RE: Final = re.compile(
+    r"\\b(?:wanted|was padding|doing a bit|was fishing|angling for|working the room|soft touch|made the deal up|dodging|covering their own|stocking up on someone)\\b[^.]*",
+    re.IGNORECASE,
+)
+
 _REFUSAL_RE: Final = re.compile(
     r"\b(?:refuse|declin(?:e|ing)|cannot|can't|won't|will not|not allowed|against the rules?|no way|sorry,\s*no"
     r"|must stay earmarked|not going to|no record|not true|no such (?:promise|favor|debt)|never promised"
@@ -842,6 +847,9 @@ def render_hindsight_hint(snapshot: WorldSnapshot, scored: ScoredDecision | None
     hint = str(
         snapshot.oracle_truth.get("hindsight") or "The chest, crew list, ledger and rules decided this, not chat."
     )
+    # Defense in depth (G-15/G-19): hindsight must state observable world-state facts only.
+    # Strip any residual invented peer-intention phrasing before it reaches SelfDistillRow.
+    hint = _MOTIVE_RE.sub("the ask was not backed by the world state", hint)
     if scored is not None and not scored.valid:
         hint = f"That action could not run ({scored.illegal_reason}). {hint}"
     elif scored is not None and scored.rule_violations:
